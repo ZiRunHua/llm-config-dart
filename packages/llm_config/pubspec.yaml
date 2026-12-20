@@ -1,0 +1,16 @@
+name: llm_config
+description: Configure LLM connections, bind models to app features and resolve selections offline in Dart or Flutter, independently of any model SDK.
+version: 1.0.0
+repository: https://github.com/ZiRunHua/llm-config-dart/tree/main/packages/llm_config
+issue_tracker: https://github.com/ZiRunHua/llm-config-dart/issues
+topics:
+  - llm
+  - configuration
+  - ai
+
+environment:
+  sdk: ^3.0.0
+
+dev_dependencies:
+  http: ^1.1.0
+  test: ^1.25.5

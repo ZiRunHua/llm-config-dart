@@ -1,0 +1,4 @@
+# Use the sibling checkout for local development and CI only.
+dependency_overrides:
+  llm_config:
+    path: ../llm_config

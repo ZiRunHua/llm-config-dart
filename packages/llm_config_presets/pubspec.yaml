@@ -1,0 +1,18 @@
+name: llm_config_presets
+description: Built-in provider presets for llm_config, with offline lookup by stable ID.
+version: 1.0.0
+repository: https://github.com/ZiRunHua/llm-config-dart/tree/main/packages/llm_config_presets
+issue_tracker: https://github.com/ZiRunHua/llm-config-dart/issues
+topics:
+  - llm
+  - configuration
+  - ai
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  llm_config: ^1.0.0
+
+dev_dependencies:
+  test: ^1.25.5

@@ -1,0 +1,7 @@
+linter:
+  rules:
+    - public_member_api_docs
+    - depend_on_referenced_packages
+    - implementation_imports
+    - avoid_relative_lib_imports
+    - directives_ordering

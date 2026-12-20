@@ -1,0 +1,84 @@
+name: Dart CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        sdk: ['3.0.0', stable]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+        with:
+          sdk: ${{ matrix.sdk }}
+
+      - name: Check packages and example apps
+        shell: bash
+        env:
+          SDK: ${{ matrix.sdk }}
+        run: |
+          set -euo pipefail
+          for dir in packages/llm_config packages/llm_config_presets examples/notes_assistant examples/code_review_cli; do
+            echo "::group::$dir"
+            pushd "$dir"
+            dart pub get
+            if [[ "$SDK" == stable ]]; then
+              entry=example
+              if [[ "$dir" == examples/* ]]; then entry=bin; fi
+              dart format --output=none --set-exit-if-changed lib "$entry" test
+            fi
+            dart analyze --fatal-infos
+            dart test
+            case "$dir" in
+              packages/*)
+                dart run --enable-asserts example/main.dart
+                if [[ "$SDK" == stable ]]; then dart doc .; fi
+                ;;
+              examples/notes_assistant)
+                dart run bin/main.dart
+                ;;
+              examples/code_review_cli)
+                dart run bin/main.dart config/example.json code.review
+                dart run bin/main.dart config/example.json code.review private-demo
+                ;;
+            esac
+            popd
+            echo "::endgroup::"
+          done
+
+      - name: Run browser tests in Chrome
+        if: matrix.sdk == 'stable' && runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dir in packages/llm_config packages/llm_config_presets examples/notes_assistant; do
+            pushd "$dir"
+            dart test --platform chrome
+            popd
+          done
+
+      - name: Check minimum direct development dependencies
+        if: matrix.sdk == 'stable' && runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dir in packages/llm_config packages/llm_config_presets examples/notes_assistant examples/code_review_cli; do
+            pushd "$dir"
+            if [[ "$dir" == packages/llm_config ]]; then
+              dart pub downgrade test http
+            else
+              dart pub downgrade test
+            fi
+            dart analyze --fatal-infos
+            dart test
+            popd
+          done

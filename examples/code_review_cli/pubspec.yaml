@@ -1,0 +1,13 @@
+name: code_review_cli
+description: Offline code review target resolution with repository-specific model choices.
+publish_to: none
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  llm_config:
+    path: ../../packages/llm_config
+
+dev_dependencies:
+  test: ^1.25.5

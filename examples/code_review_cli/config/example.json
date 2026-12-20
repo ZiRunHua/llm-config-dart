@@ -1,0 +1,47 @@
+{
+  "registry": {
+    "schemaVersion": 1,
+    "providers": [
+      {
+        "id": "company",
+        "name": "企业网关",
+        "protocol": "company-review-v2",
+        "baseUrl": "https://gateway.example.com/teams/dev/v2",
+        "credentialRef": "vault/code-review",
+        "enabled": true
+      },
+      {
+        "id": "local",
+        "name": "本地服务",
+        "protocol": "local-code",
+        "baseUrl": "http://localhost:9000/api",
+        "enabled": true
+      }
+    ],
+    "models": [
+      {
+        "providerId": "company",
+        "localId": "coder",
+        "apiModelId": "demo/Code-V2.1",
+        "displayName": "代码模型",
+        "enabled": true
+      },
+      {
+        "providerId": "local",
+        "localId": "coder",
+        "apiModelId": "demo-code:7b",
+        "displayName": "代码模型",
+        "enabled": true
+      }
+    ],
+    "defaults": {
+      "code.review": { "providerId": "company", "localId": "coder" },
+      "code.commit_message": { "providerId": "local", "localId": "coder" },
+      "code.explain": { "providerId": "local", "localId": "coder" },
+      "code.generate_tests": { "providerId": "company", "localId": "coder" }
+    }
+  },
+  "repositories": {
+    "private-demo": { "providerId": "local", "localId": "coder" }
+  }
+}

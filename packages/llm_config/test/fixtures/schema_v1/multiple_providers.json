@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    {
+      "id": "work",
+      "name": "团队网关",
+      "protocol": "company-v2",
+      "baseUrl": "https://gateway.example.com/team/v2/",
+      "credentialRef": "vault/demo",
+      "enabled": true
+    },
+    {
+      "id": "device",
+      "name": "本机",
+      "protocol": "local-chat",
+      "baseUrl": "http://localhost:9000/api",
+      "enabled": true
+    }
+  ],
+  "models": [
+    {
+      "providerId": "work",
+      "localId": "chat",
+      "apiModelId": "demo/Chat-V1:beta",
+      "displayName": "通用",
+      "group": "团队",
+      "enabled": true
+    },
+    {
+      "providerId": "device",
+      "localId": "chat",
+      "apiModelId": "demo/Chat-V1:beta",
+      "displayName": "通用",
+      "enabled": true
+    }
+  ],
+  "defaults": {
+    "translate": {
+      "providerId": "work",
+      "localId": "chat"
+    },
+    "summary": {
+      "providerId": "device",
+      "localId": "chat"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+name: flutter_smoke
+description: Flutter integration checks for the local LLM Config packages.
+publish_to: none
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  llm_config:
+    path: ../../packages/llm_config
+  llm_config_presets:
+    path: ../../packages/llm_config_presets
+
+dependency_overrides:
+  llm_config:
+    path: ../../packages/llm_config
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

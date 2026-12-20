@@ -1,0 +1,20 @@
+name: notes_assistant
+description: Offline notes assistant using provider presets and per-note model choices.
+publish_to: none
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  llm_config:
+    path: ../../packages/llm_config
+  llm_config_presets:
+    path: ../../packages/llm_config_presets
+
+# Keep the app and its presets on the same local core during development.
+dependency_overrides:
+  llm_config:
+    path: ../../packages/llm_config
+
+dev_dependencies:
+  test: ^1.25.5
